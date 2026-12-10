@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quill Studio | AI 自動化工作流與商業數據驗證系統</title>
+    <style>
+        :root {
+            --bg-main: #0f1115;
+            --bg-card: #181b22;
+            --bg-card-hover: #1f232c;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.15);
+            --success: #10b981;
+            --border: #2a2f3a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.65;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2rem;
+            margin-bottom: 2.5rem;
+        }
+        .badge {
+            display: inline-block;
+            background: var(--accent-glow);
+            color: var(--accent);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+        section {
+            margin-bottom: 3rem;
+        }
+        h2 {
+            font-size: 1.35rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffffff;
+        }
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 1.25rem;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #e5e7eb;
+        }
+        .card p, .card li {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .card ul {
+            padding-left: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        .card li { margin-bottom: 0.4rem; }
+
+        /* 系統架構流程圖 */
+        .arch-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .arch-step {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 1.25rem;
+        }
+        .arch-step-title {
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.35rem;
+        }
+
+        /* 數據總表 */
+        .table-wrapper {
+            overflow-x: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: #e5e7eb;
+            font-weight: 600;
+        }
+        .highlight {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* 截圖展示區 */
+        .gallery-main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+        .gallery-sub {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+        .img-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .img-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+        .img-caption {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="badge">Quill Studio · Case Study (Anonymized)</div>
+        <h1>AI 跨軟體自動化工作流與商業數據驗證系統</h1>
+        <p class="subtitle">結合全端 Web 知識庫、本地端自動化剪輯串接與人機協作（Human-in-the-Loop）流量迭代之實戰專案</p>
+    </header>
+
+    <!-- 01. 專案背景與痛點 -->
+    <section>
+        <h2>01｜專案背景與解決痛點</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>面對的商業與執行痛點</h3>
+                <ul>
+                    <li><strong>跨軟體操作繁瑣</strong>：傳統影音素材整理與粗剪耗費大量重複工時，難以快速跟上市場新話題熱潮。</li>
+                    <li><strong>AI 輸出風格飄移</strong>：非結構化文本與指令分散，導致生成結果品質不穩定、難以規模化複用。</li>
+                    <li><strong>缺乏商業閉環驗證</strong>：多數工具僅停留在「能產出」，缺乏實際上線後的點擊率與留存數據迭代。</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>核心解決方案與架構定位</h3>
+                <ul>
+                    <li><strong>結構化知識庫系統</strong>：自主開發 Web 管理後台，集中管理文本、視覺基準與標準化 Prompt。</li>
+                    <li><strong>本地端工作流自動化</strong>：透過自動化接口串接 AI 與專業剪輯軟體，將素材組裝自動化，大幅壓縮製作週期。</li>
+                    <li><strong>人機協作決策節點</strong>：保留高商業價值的人工判斷（趨勢熱點捕捉、SEO 關鍵字布局與縮圖篩選）。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02. 系統架構與資安規範 -->
+    <section>
+        <h2>02｜系統技術架構與資安防線</h2>
+        <div class="arch-flow">
+            <div class="arch-step">
+                <div class="arch-step-title">Layer 1：資料治理與標準化層（Web Knowledge Base）</div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">自主建置 Web 資產管理網站，將混亂的腳本、參考視覺圖與 Prompt 規格書結構化，確保每次產出風格一致。</p>
+            </div>
+            <div class="arch-step">
+                <div class="arch-step-title">Layer 2：自動化執行層（Workflow Automation & Local Integration）</div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">透過本地端自動化接口（MCP 協議與腳本整合）串接剪輯與 3D 軟體，自動完成素材預處理與粗剪組裝，省下重複工時以搶佔新熱潮窗口。</p>
+            </div>
+            <div class="arch-step">
+                <div class="arch-step-title">Layer 3：人機協作與數據迭代層（Human-in-the-Loop & Analytics）</div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">與 AI 協作發想高轉換標題、內文與 SEO 關鍵字，人工篩選高張力縮圖，並依據後台漏斗數據持續微調參數。</p>
+            </div>
+            <div class="arch-step" style="border-left-color: var(--success);">
+                <div class="arch-step-title">Security：企業級資安與隱私隔離設計</div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">落實環境變數控管 API 金鑰、本地端僅授權特定沙盒目錄讀寫，且系統架構支援無痛切換企業私有化模型，確保敏感商業數據不外洩。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03. Before / After 成效對比 -->
+    <section>
+        <h2>03｜商業成效驗證（28 天同週期真實數據對比）</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>數據維度</th>
+                        <th>核心指標</th>
+                        <th>導入工具前（基準值）</th>
+                        <th>導入工具後（28 天表現）</th>
+                        <th>成長幅度</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>演算法觸及</td>
+                        <td>縮圖曝光次數 (Impressions)</td>
+                        <td>~5,060 次</td>
+                        <td><strong>21,000 次</strong></td>
+                        <td class="highlight">+315.0%（4.15 倍）</td>
+                    </tr>
+                    <tr>
+                        <td>轉換效率</td>
+                        <td>縮圖點閱率 (CTR)</td>
+                        <td>波段低谷 ~2.5%</td>
+                        <td><strong>平均 5.9%（峰值 &gt;8%）</strong></td>
+                        <td class="highlight">3.0x 成長（高於均值）</td>
+                    </tr>
+                    <tr>
+                        <td>核心流量</td>
+                        <td>推薦點擊觀看次數</td>
+                        <td>2,000 次</td>
+                        <td><strong>4,125 次</strong></td>
+                        <td class="highlight">+106.3%（直接翻倍）</td>
+                    </tr>
+                    <tr>
+                        <td>全頻道總量</td>
+                        <td>總觀看次數 (Views)</td>
+                        <td>4,100 次</td>
+                        <td><strong>6,618 次</strong></td>
+                        <td class="highlight">+61.4%</td>
+                    </tr>
+                    <tr>
+                        <td>用戶黏著度</td>
+                        <td>總觀看時間 (Watch Time)</td>
+                        <td>30.0 小時</td>
+                        <td><strong>49.8 小時</strong></td>
+                        <td class="highlight">+66.0%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 04. 官方後台數據佐證 -->
+    <section>
+        <h2>04｜官方後台原始趨勢佐證（去識別化數據卡）</h2>
+        <div class="gallery-main">
