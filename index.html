@@ -8,7 +8,6 @@
         :root {
             --bg-main: #0f1115;
             --bg-card: #181b22;
-            --bg-card-hover: #1f232c;
             --text-primary: #f3f4f6;
             --text-secondary: #9ca3af;
             --accent: #3b82f6;
@@ -24,168 +23,41 @@
             line-height: 1.65;
             padding: 2rem 1rem;
         }
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-        }
-        header {
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 2rem;
-            margin-bottom: 2.5rem;
-        }
+        .container { max-width: 960px; margin: 0 auto; }
+        header { border-bottom: 1px solid var(--border); padding-bottom: 2rem; margin-bottom: 2.5rem; }
         .badge {
-            display: inline-block;
-            background: var(--accent-glow);
-            color: var(--accent);
-            border: 1px solid rgba(59, 130, 246, 0.3);
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
+            display: inline-block; background: var(--accent-glow); color: var(--accent);
+            border: 1px solid rgba(59, 130, 246, 0.3); padding: 0.25rem 0.75rem;
+            border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;
         }
-        h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.75rem;
-        }
-        .subtitle {
-            color: var(--text-secondary);
-            font-size: 1.05rem;
-        }
-        section {
-            margin-bottom: 3rem;
-        }
-        h2 {
-            font-size: 1.35rem;
-            margin-bottom: 1.25rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: #ffffff;
-        }
-        h2::before {
-            content: "";
-            display: inline-block;
-            width: 4px;
-            height: 1.25rem;
-            background-color: var(--accent);
-            border-radius: 2px;
-        }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.25rem;
-        }
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-        }
-        .card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: #e5e7eb;
-        }
-        .card p, .card li {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-        .card ul {
-            padding-left: 1.2rem;
-            margin-top: 0.5rem;
-        }
+        h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .subtitle { color: var(--text-secondary); font-size: 1.05rem; }
+        section { margin-bottom: 3rem; }
+        h2 { font-size: 1.35rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; color: #fff; }
+        h2::before { content: ""; display: inline-block; width: 4px; height: 1.25rem; background-color: var(--accent); border-radius: 2px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+        .card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: #e5e7eb; }
+        .card p, .card li { color: var(--text-secondary); font-size: 0.95rem; }
+        .card ul { padding-left: 1.2rem; margin-top: 0.5rem; }
         .card li { margin-bottom: 0.4rem; }
-
-        /* 系統架構流程圖 */
-        .arch-flow {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-        .arch-step {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--accent);
-            border-radius: 8px;
-            padding: 1.25rem;
-        }
-        .arch-step-title {
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 0.35rem;
-        }
-
-        /* 數據總表 */
-        .table-wrapper {
-            overflow-x: auto;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.95rem;
-        }
-        th, td {
-            padding: 1rem;
-            border-bottom: 1px solid var(--border);
-        }
-        th {
-            background-color: rgba(255, 255, 255, 0.03);
-            color: #e5e7eb;
-            font-weight: 600;
-        }
-        .highlight {
-            color: var(--success);
-            font-weight: 700;
-        }
-
-        /* 截圖展示區 */
-        .gallery-main {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-            gap: 1.25rem;
-            margin-bottom: 1.25rem;
-        }
-        .gallery-sub {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
-        }
-        .img-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1rem;
-            text-align: center;
-        }
-        .img-card img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin-bottom: 0.75rem;
-        }
-        .img-caption {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-
-        footer {
-            border-top: 1px solid var(--border);
-            padding-top: 1.5rem;
-            margin-top: 3rem;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
+        .arch-flow { display: flex; flex-direction: column; gap: 1rem; }
+        .arch-step { background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1.25rem; }
+        .arch-step-title { font-weight: 700; color: #fff; margin-bottom: 0.35rem; }
+        .table-wrapper { overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+        th, td { padding: 1rem; border-bottom: 1px solid var(--border); }
+        th { background-color: rgba(255, 255, 255, 0.03); color: #e5e7eb; font-weight: 600; }
+        .highlight { color: var(--success); font-weight: 700; }
+        .gallery-main { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+        .gallery-sub { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+        .img-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; text-align: center; }
+        .img-card img { max-width: 100%; height: auto; border-radius: 8px; margin-bottom: 0.75rem; }
+        .img-caption { font-size: 0.85rem; color: var(--text-secondary); }
+        footer { border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 3rem; font-size: 0.85rem; color: var(--text-secondary); }
     </style>
 </head>
 <body>
-
 <div class="container">
     <header>
         <div class="badge">Quill Studio · Case Study (Anonymized)</div>
@@ -193,7 +65,6 @@
         <p class="subtitle">結合全端 Web 知識庫、本地端自動化剪輯串接與人機協作（Human-in-the-Loop）流量迭代之實戰專案</p>
     </header>
 
-    <!-- 01. 專案背景與痛點 -->
     <section>
         <h2>01｜專案背景與解決痛點</h2>
         <div class="grid-2">
@@ -216,7 +87,6 @@
         </div>
     </section>
 
-    <!-- 02. 系統架構與資安規範 -->
     <section>
         <h2>02｜系統技術架構與資安防線</h2>
         <div class="arch-flow">
@@ -239,7 +109,6 @@
         </div>
     </section>
 
-    <!-- 03. Before / After 成效對比 -->
     <section>
         <h2>03｜商業成效驗證（28 天同週期真實數據對比）</h2>
         <div class="table-wrapper">
@@ -294,7 +163,38 @@
         </div>
     </section>
 
-    <!-- 04. 官方後台數據佐證 -->
     <section>
         <h2>04｜官方後台原始趨勢佐證（去識別化數據卡）</h2>
         <div class="gallery-main">
+            <div class="img-card">
+                <img src="chart-impressions.jpg" alt="縮圖曝光次數成長 315%">
+                <p class="img-caption">圖 1：縮圖曝光次數暴增 +315%（達 2.1 萬次），驗證熱點捕捉與關鍵字效益</p>
+            </div>
+            <div class="img-card">
+                <img src="chart-views.jpg" alt="總觀看次數成長 61.4%">
+                <p class="img-caption">圖 2：總觀看次數成長 +61.4%（達 6,618 次），12 月初導入迭代後呈現 J 型突破</p>
+            </div>
+        </div>
+        <div class="gallery-sub">
+            <div class="img-card">
+                <img src="chart-ctr.jpg" alt="縮圖點閱率 5.9%">
+                <p class="img-caption">圖 3：曝光放大 4 倍下 CTR 仍穩居 5.9%</p>
+            </div>
+            <div class="img-card">
+                <img src="chart-rec-views.jpg" alt="推薦點擊觀看翻倍">
+                <p class="img-caption">圖 4：自然推薦觀看數直接翻倍（+106.3%）</p>
+            </div>
+            <div class="img-card">
+                <img src="chart-watchtime.jpg" alt="總觀看時間提升 66%">
+                <p class="img-caption">圖 5：總觀看時間提升 66%（達 49.8 小時）</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <strong>技術與隱私保護聲明（Disclaimer）：</strong><br>
+        本專案報告基於真實商業環境測試與平台官方數據驗證（統計週期：11 月 11 日 – 12 月 8 日）。為保護個人技術資產與營運頻道隱私，本頁面僅展示抽象系統架構與去識別化成效數據，不公開原始程式碼、API 設定檔及具體營運帳號。
+    </footer>
+</div>
+</body>
+</html>
